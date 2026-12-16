@@ -1,0 +1,138 @@
+{
+  "name": "Booking",
+  "type": "object",
+  "properties": {
+    "customer_name": {
+      "type": "string",
+      "description": "Name of the person requesting the detail"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Best phone number to confirm the appointment"
+    },
+    "email": {
+      "type": "string",
+      "description": "Optional email address"
+    },
+    "vehicle": {
+      "type": "string",
+      "description": "Vehicle make and model"
+    },
+    "vehicle_size": {
+      "type": "string",
+      "description": "Sedan / SUV / Truck / Supercar"
+    },
+    "package": {
+      "type": "string",
+      "description": "Requested detailing package"
+    },
+    "add_ons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional extras requested with the detail"
+    },
+    "preferred_date": {
+      "type": "string",
+      "description": "Preferred service date"
+    },
+    "preferred_time": {
+      "type": "string",
+      "description": "Exact start time on that date"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "How long the service blocks the crew, in minutes"
+    },
+    "crew": {
+      "type": "string",
+      "enum": [
+        "crew-1",
+        "crew-2"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "crew-1",
+      "description": "Detailing crew assigned to this booking"
+    },
+    "address": {
+      "type": "string",
+      "description": "Service address or city"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Paint condition, special requests"
+    },
+    "calendar_event_id": {
+      "type": "string",
+      "description": "Google Calendar event created for this booking"
+    },
+    "final_payment_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "pending",
+        "paid"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green"
+      ],
+      "default": "none",
+      "description": "Balance collected after the detail"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "contacted",
+        "booked",
+        "completed",
+        "cancelled"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "green",
+        "green",
+        "red"
+      ],
+      "default": "new",
+      "description": "Where the request stands"
+    }
+  },
+  "required": [
+    "customer_name",
+    "phone",
+    "package"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

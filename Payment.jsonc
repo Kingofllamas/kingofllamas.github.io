@@ -1,0 +1,87 @@
+{
+  "name": "Payment",
+  "type": "object",
+  "properties": {
+    "booking_id": {
+      "type": "string",
+      "description": "Booking this payment belongs to"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "deposit",
+        "final"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "default": "deposit",
+      "description": "Deposit taken at booking, or the balance after the detail"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Amount charged in CAD"
+    },
+    "checkout_id": {
+      "type": "string",
+      "description": "Base44 Payments checkout reference"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid",
+        "refunded",
+        "failed"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "gray",
+        "red"
+      ],
+      "default": "pending",
+      "description": "Where the payment stands"
+    },
+    "customer_name": {
+      "type": "string",
+      "description": "Customer the payment belongs to"
+    },
+    "description": {
+      "type": "string",
+      "description": "What was charged"
+    },
+    "paid_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the payment was confirmed"
+    }
+  },
+  "required": [
+    "checkout_id",
+    "amount"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

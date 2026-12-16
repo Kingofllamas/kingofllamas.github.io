@@ -1,0 +1,59 @@
+{
+  "name": "SlotWatch",
+  "type": "object",
+  "properties": {
+    "preferred_date": {
+      "type": "string",
+      "description": "Date the customer wanted"
+    },
+    "preferred_time": {
+      "type": "string",
+      "description": "Exact start time the customer wanted"
+    },
+    "name": {
+      "type": "string",
+      "description": "Customer name"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Customer phone number"
+    },
+    "email": {
+      "type": "string",
+      "description": "Where to email the customer if the slot opens"
+    },
+    "package": {
+      "type": "string",
+      "description": "Package they wanted"
+    },
+    "notified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the customer was already told the slot opened"
+    }
+  },
+  "required": [
+    "preferred_date",
+    "preferred_time",
+    "name",
+    "email"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
